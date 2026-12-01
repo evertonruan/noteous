@@ -1078,5 +1078,5 @@ function importNotes(notes) {
 }
 
 aboutOrbsList.addEventListener('click', () => {
-  alert('Em atualizações futuras, será possível desbloquear novas cores de Orbs')
+  alert('Em atualizações futuras, será possível desbloquear novas cores de orbs')
 })

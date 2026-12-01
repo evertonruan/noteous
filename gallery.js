@@ -3,18 +3,19 @@ const galleryData = [
     id: '2nd-gen',
     banner: '/assets/images/gallery-2nd-gen-banner.webp',
     title: 'Esta é a 2ª geração do noteous',
-    description: 'Orbs. donut design. orblend engine. Há muito para explorar',
+    description: 'orbs. donut design. orblend engine. Há muito para explorar',
     images: [
       { src: '/assets/images/greeting-donut.webp', alt: 'donut design', caption: 'O novo donut design é delicioso e inovador. Desde quando você abre o noteous você percebe que há uma atenção especial aos detalhes'},
-      { src: '/assets/images/greeting-orblend-engine.webp', alt: 'Orblend Engine', caption: 'O orblend engine é a inteligência por trás do noteous. Ele habilita recursos úteis, além de criar os Orbs, que aumentam a organização'},
-      { src: '/assets/images/greeting-orbs.webp', alt: 'Orbs', caption: 'Os Orbs são uma novidade da 2ª Geração. É uma forma de organizar suas notas. Por exemplo, as notas concluídas ficam em um Orb específico delas. E no futuro será possível desbloquear novas cores de Orbs'},
-      { src: '/assets/images/greeting-theme.webp', alt: 'Galeria de atualizações', caption: '<strong>Esta é a atualização mais recente</strong>. A barra de título recebe a cor do tema escolhido. Além disso, a Galeria de Atualizações do noteous agora está somente no tema claro', type: 'noteous 2.3.3' },
-      { src: '/assets/images/greeting-orbs-feedback.webp', alt: 'Navegação e edição com Orbs', caption: 'Nessa atualização, ocorreram algumas melhorias de experiência no noteous, como um retorno de vibração ao selecionar um Orb, em dispositivos compatíveis', type: 'noteous 2.3.2' },
-      { src: '/assets/images/greeting-orbs-light.webp', alt: 'Melhor navegação nos Orbs', caption: 'Os Orbs receberam melhorias visuais, ficando mais evidentes', type: 'noteous 2.3.1' },
-      { src: '/assets/images/greeting-usage-orbs.webp', alt: 'Melhor navegação nos Orbs', caption: 'Ao usar o noteous no celular, os Orbs aparecem na parte de baixo, facilitando a navegação', type: 'noteous 2.3' },
+      { src: '/assets/images/greeting-orblend-engine.webp', alt: 'orblend engine', caption: 'O orblend engine é a inteligência por trás do noteous. Ele habilita recursos úteis, além de criar os orbs, que aumentam a organização'},
+      { src: '/assets/images/greeting-orbs.webp', alt: 'orbs', caption: 'Os orbs são uma novidade da 2ª Geração. É uma forma de organizar suas notas. Por exemplo, as notas concluídas ficam em um orb específico delas. E no futuro será possível desbloquear novas cores de orbs'},
+      { src: '/assets/images/greeting-usage-date.webp', alt: 'Exibição de data nas notas', caption: '<strong>Esta é a atualização mais recente</strong>. Agora, é possível ver em uma nota a data de criação ou edição', type: 'noteous 2.3.4' },
+      { src: '/assets/images/greeting-theme.webp', alt: 'Galeria de atualizações', caption: 'A barra de título recebe a cor do tema escolhido. Além disso, a Galeria de Atualizações do noteous agora está somente no tema claro', type: 'noteous 2.3.3' },
+      { src: '/assets/images/greeting-orbs-feedback.webp', alt: 'Navegação e edição com orbs', caption: 'Nessa atualização, ocorreram algumas melhorias de experiência no noteous, como um retorno de vibração ao selecionar um orb, em dispositivos compatíveis', type: 'noteous 2.3.2' },
+      { src: '/assets/images/greeting-orbs-light.webp', alt: 'Melhor navegação nos orbs', caption: 'Os orbs receberam melhorias visuais, ficando mais evidentes', type: 'noteous 2.3.1' },
+      { src: '/assets/images/greeting-usage-orbs.webp', alt: 'Melhor navegação nos orbs', caption: 'Ao usar o noteous no celular, os orbs aparecem na parte de baixo, facilitando a navegação', type: 'noteous 2.3' },
       { src: '/assets/images/greeting-usage-edit.webp', alt: 'Melhor edição de notas', caption: 'O noteous 2.2 melhorou a experiência e legibilidade. Por exemplo, ficou mais fácil de perceber quando uma nota está sendo editada', type: 'noteous 2.2' },
       { src: '/assets/images/greeting-update.webp', alt: 'Design assets', caption: 'Essa foi a primeira grande atualização da 2ª Geração do noteous. Como destaques, trouxe um ícone atualizado, e a Central de Recursos (antiga página Ajustes&Info)', type: 'noteous 2.1' },
-      { src: '/assets/images/greeting-gallery.webp', alt: '2ª Geração do noteous', caption: 'O noteous 2.0 inaugurou a 2ª Geração, com os inovadores Orbs e o novo donut design', type: 'noteous 2.0' }
+      { src: '/assets/images/greeting-gallery.webp', alt: '2ª Geração do noteous', caption: 'O noteous 2.0 inaugurou a 2ª Geração, com os inovadores orbs e o novo donut design', type: 'noteous 2.0' }
     ]
   }
 ]
