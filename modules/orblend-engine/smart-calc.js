@@ -10,8 +10,9 @@ let smartCalcPendingHighlightElement = null
 let smartCalcActiveHighlightElement = null
 let smartCalcPopupContainer = null
 let smartCalcPopupVisibilityMode = ''
-let smartCalcEventsBound = false
+const smartCalcEventElements = new WeakSet()
 let smartCalcPopupExitTimeoutId
+let smartCalcResizeEventsBound = false
 
 const smartCalcPopupAnimationDuration = 220
 
@@ -307,12 +308,14 @@ function showSmartCalcPopup(highlightElement, visibilityMode) {
   }
 }
 
-function findSmartCalcHighlightElementAtPointer(clientX, clientY) {
-  const writeInputRender = document.querySelector('#write-input-render')
+function findSmartCalcHighlightElementAtPointer(inputElement, clientX, clientY) {
+  const inputRender = inputElement.parentElement.querySelector(
+    '#write-input-render, .note-container-render'
+  )
 
-  if (!writeInputRender) return null
+  if (!inputRender) return null
 
-  let highlightElementList = writeInputRender.querySelectorAll(
+  let highlightElementList = inputRender.querySelectorAll(
     '.orblend-highlight-math'
   )
 
@@ -340,6 +343,7 @@ function handleSmartCalcHover(event) {
   }
 
   const highlightElement = findSmartCalcHighlightElementAtPointer(
+    event.currentTarget,
     event.clientX,
     event.clientY
   )
@@ -399,6 +403,7 @@ function handleSmartCalcHoverLeave(event) {
 
 function handleSmartCalcClick(event) {
   const highlightElement = findSmartCalcHighlightElementAtPointer(
+    event.currentTarget,
     event.clientX,
     event.clientY
   )
@@ -408,12 +413,14 @@ function handleSmartCalcClick(event) {
   }
 
   showSmartCalcPopup(highlightElement, 'click')
+  event.stopPropagation()
 }
 
-function enableSmartCalcEvents() {
-  const writeInput = document.querySelector('#write-input')
+function enableSmartCalcEvents(inputElement) {
+  const writeInput =
+    inputElement || document.querySelector('#write-input')
 
-  if (smartCalcEventsBound || !writeInput) return
+  if (!writeInput || smartCalcEventElements.has(writeInput)) return
 
   writeInput.addEventListener('mousemove', (event) => {
     handleSmartCalcHover(event)
@@ -442,11 +449,14 @@ function enableSmartCalcEvents() {
     hideSmartCalcPopup()
   })
 
-  addEventListener('resize', () => {
-    hideSmartCalcPopup()
-  })
+  if (!smartCalcResizeEventsBound) {
+    addEventListener('resize', () => {
+      hideSmartCalcPopup()
+    })
+    smartCalcResizeEventsBound = true
+  }
 
-  smartCalcEventsBound = true
+  smartCalcEventElements.add(writeInput)
 }
 
 export {

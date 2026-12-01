@@ -323,11 +323,10 @@ function animateNoteIntoDoneOrb(noteContainer) {
   }
 
   const clonedNoteTextContainer = flightClone.querySelector('.note-text-container')
-  if (clonedNoteTextContainer != null) {
-    const flightTextSurface = document.createElement('div')
-    flightTextSurface.classList.add('note-text-flight-surface')
-    flightTextSurface.textContent = clonedNoteTextContainer.value?.trim() ?? ''
-    clonedNoteTextContainer.replaceWith(flightTextSurface)
+  const clonedNoteContainerRender = flightClone.querySelector('.note-container-render')
+  if (clonedNoteContainerRender != null) {
+    clonedNoteTextContainer?.remove()
+    clonedNoteContainerRender.classList.add('note-text-flight-surface')
   }
 
   flightClone.classList.add('done-note-flight')
@@ -453,32 +452,43 @@ let writeInputEdit = function (event) {
 
 /////
 
-async function syncWriteInputRenderText() {
-  const inputValue = writeInput?.value || ''
+async function syncInputRenderText(inputElement, renderElement, placeholder = '') {
+  const inputValue = inputElement?.value || ''
 
   orblendEngine('hide-smart-calc-popup')
 
   if (inputValue === '') {
-    if (writeInputRender) {
-      writeInputRender.innerHTML = `<span class="placeholder">${writeInput.placeholder}</span>`
+    if (renderElement && placeholder) {
+      renderElement.innerHTML = `<span class="placeholder">${placeholder}</span>`
+    } else if (renderElement) {
+      renderElement.replaceChildren()
     }
     return
   }
 
-  if (writeInputRender) {
+  if (renderElement) {
     const renderedInput = await orblendEngine(
       'render-smart-calc',
       '',
       inputValue
     )
-    if (writeInput.value === inputValue) {
-      writeInputRender.innerHTML = renderedInput
+    if (inputElement.value === inputValue) {
+      renderElement.innerHTML = renderedInput
     }
   }
 }
 
+function syncInputRenderScroll(inputElement, renderElement) {
+  if (!inputElement || !renderElement) return
+  const padding = parseFloat(getComputedStyle(inputElement).paddingRight) || 0
+  const gutter = Math.max(inputElement.offsetWidth - inputElement.clientWidth, 0)
+  renderElement.style.paddingRight = padding + gutter + 'px'
+  renderElement.style.transform =
+    `translate(${-inputElement.scrollLeft}px, ${-inputElement.scrollTop}px)`
+}
+
 function syncWriteInputRender() {
-  syncWriteInputRenderText()
+  syncInputRenderText(writeInput, writeInputRender, writeInput.placeholder)
   orblendEngine('smart-input-resize')
   syncSmartInputRenderScroll()
 }
@@ -1921,6 +1931,13 @@ async function renderNote(context, noteId, orb, searchTerm) {
         noteTextContainer.classList.add('note-text-container')
         noteTextContainer.setAttribute('readonly', true)
         noteTextContainer.value = `\n\n${note.text}\n`
+        let noteContainerRender = document.createElement('div')
+        noteContainerRender.id = note.id + '-container-render'
+        noteContainerRender.classList.add('note-container-render')
+        noteContainerRender.setAttribute('aria-hidden', 'true')
+        noteTextContainer.addEventListener('scroll', () => {
+          syncInputRenderScroll(noteTextContainer, noteContainerRender)
+        })
 
         //DATE
         let noteDateContainer = document.createElement('div')
@@ -1959,8 +1976,12 @@ async function renderNote(context, noteId, orb, searchTerm) {
         noteDateContainer.appendChild(dateElement)
         noteContainer.appendChild(editingButtonsContainer)
         noteContainer.appendChild(actionButtonsContainer)
+        noteContainer.appendChild(noteContainerRender)
         noteContainer.appendChild(noteTextContainer)
         noteContainer.appendChild(noteDateContainer)
+        orblendEngine('enable-smart-calc', '', noteTextContainer)
+        await syncInputRenderText(noteTextContainer, noteContainerRender)
+        syncInputRenderScroll(noteTextContainer, noteContainerRender)
         noteContainer.addEventListener('click', event => {
           if (!event.target.closest('.action-buttons-container, .editing-buttons-container')) openOrEditNote(note.id)
         })
@@ -2350,8 +2371,11 @@ function setEditMode(context) {
 async function updateSavedNoteInList(note, element) {
   sortNotesInMemory()
   const text = element.querySelector('.note-text-container')
+  const render = element.querySelector('.note-container-render')
   const date = element.querySelector('.note-date-container p')
   text.setAttribute('aria-label', 'Anotação:' + note.text)
+  await syncInputRenderText(text, render)
+  syncInputRenderScroll(text, render)
   date.textContent = getDateString(
     noteousSettings.sort.action == 'id' ? note.createdAt : note.editedAt
   )
@@ -2394,7 +2418,9 @@ function openOrEditNote(noteId) {
   const element = document.getElementById(`${noteId}-note-container`)
   if (!note || !element) return
   const text = document.getElementById(`${noteId}-text-container`)
+  const render = document.getElementById(`${noteId}-container-render`)
   text.classList.remove('note-text-return')
+  render.classList.remove('note-text-return')
   const buttons = document.getElementById(`${noteId}-editing-buttons-container`)
   const accept = document.getElementById(`${noteId}-accept-editing-button`)
   const discard = document.getElementById(`${noteId}-discard-editing-button`)
@@ -2427,8 +2453,10 @@ function openOrEditNote(noteId) {
   actions.classList.add('hidden-element')
   accept.textContent = 'Fechar nota'
   discard.classList.add('hidden-element')
-  highlightedNote = { note, element, text, buttons, accept, discard, actions, date, placeholder, originalStyle, overlay, backgroundElements, editing: false, hasEdited: false }
+  highlightedNote = { note, element, text, render, buttons, accept, discard, actions, date, placeholder, originalStyle, overlay, backgroundElements, editing: false, hasEdited: false }
   text.oninput = () => {
+    syncInputRenderText(text, render)
+    syncInputRenderScroll(text, render)
     if (highlightedNote?.element === element && highlightedNote.editing && !highlightedNote.hasEdited && text.value !== highlightedNote.initialText) {
       highlightedNote.hasEdited = true
       accept.textContent = 'Salvar nota'
@@ -2452,6 +2480,7 @@ function openOrEditNote(noteId) {
       element.classList.add('highlighted-visible')
       overlay.classList.add('highlighted-note-overlay-visible')
       Object.assign(element.style, { left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px` })
+      syncInputRenderScroll(text, render)
     }
   })
   accept.onclick = async () => {
@@ -2500,6 +2529,8 @@ async function closeHighlightedNote(animate = true) {
     await new Promise(resolve => setTimeout(resolve, 300))
   }
   state.text.value = `\n\n${state.note.text}\n`
+  await syncInputRenderText(state.text, state.render)
+  syncInputRenderScroll(state.text, state.render)
   if (state.placeholder.isConnected) state.placeholder.replaceWith(state.element)
   else state.element.remove()
   state.element.classList.remove('highlighted', 'highlighted-visible', 'note-returning')
@@ -2513,6 +2544,7 @@ async function closeHighlightedNote(animate = true) {
   if (animate && state.element.isConnected) {
     state.actions.classList.add('note-actions-return')
     state.text.classList.add('note-text-return')
+    state.render.classList.add('note-text-return')
   }
   state.actions.classList.remove('hidden-element')
   if (!isDynamicSort() && selectedListContainer.isConnected) showSelectedPriorityList()

@@ -46,7 +46,7 @@ export async function orblendEngine(context, labelMessage, note, orb, action) {
 // ✨ Smart Calc
 
   if (context == 'enable-smart-calc') {
-    enableSmartCalcEvents()
+  enableSmartCalcEvents(note)
     return
   }
 
