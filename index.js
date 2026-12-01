@@ -1077,25 +1077,15 @@ function renderNote(context, noteId, orb, searchTerm) {
 
         let dateElement = document.createElement('p')
         dateElement.id = note.id + '-date-element'
-        dateElement.appendChild(
-          document.createTextNode(
-            `+ ${new Date(note.id).getDate()}/${findMonth(
-              new Date(note.id).getMonth()
-            )}/${new Date(note.id).getUTCFullYear()} às ${setTimeNumber(
-              new Date(note.id).getHours()
-            )}:${setTimeNumber(new Date(note.id).getMinutes())}`
-          )
-        )
-        if (note.editedAt != undefined) {
-          dateElement.appendChild(document.createElement('br'))
+
+        const createdDate = note.createdAt ?? note.id
+        if (noteousSettings.sort.action == 'id' || note.editedAt == undefined) {
           dateElement.appendChild(
-            document.createTextNode(
-              `Última edição: ${new Date(note.editedAt).getDate()}/${findMonth(
-                new Date(note.editedAt).getMonth()
-              )}/${new Date(note.editedAt).getUTCFullYear()} às ${setTimeNumber(
-                new Date(note.editedAt).getHours()
-              )}:${setTimeNumber(new Date(note.editedAt).getMinutes())}`
-            )
+            document.createTextNode(getDateString(createdDate))
+          )
+        } else if (note.editedAt != undefined && noteousSettings.sort.action != 'id') {
+          dateElement.appendChild(
+            document.createTextNode(getDateString(note.editedAt))
           )
         }
 
@@ -1111,11 +1101,11 @@ function renderNote(context, noteId, orb, searchTerm) {
 
         //APPENDS
         noteDateContainer.appendChild(dateElement)
-        noteTextContainer.appendChild(noteDateContainer)
 
         noteContainer.appendChild(editingButtonsContainer)
         noteContainer.appendChild(actionButtonsContainer)
         noteContainer.appendChild(noteTextContainer)
+        noteContainer.appendChild(noteDateContainer)
         }
       }
   }
@@ -1248,25 +1238,15 @@ function renderNote(context, noteId, orb, searchTerm) {
 
       let dateElement = document.createElement('p')
       dateElement.id = note.id + '-date-element'
-      dateElement.appendChild(
-        document.createTextNode(
-          `+ ${new Date(note.id).getDate()}/${findMonth(
-            new Date(note.id).getMonth()
-          )}/${new Date(note.id).getUTCFullYear()} às ${setTimeNumber(
-            new Date(note.id).getHours()
-          )}:${setTimeNumber(new Date(note.id).getMinutes())}`
-        )
-      )
-      if (note.editedAt != undefined) {
-        dateElement.appendChild(document.createElement('br'))
+
+      const createdDate = note.createdAt ?? note.id
+      if (noteousSettings.sort.action == 'id' || note.editedAt == undefined) {
         dateElement.appendChild(
-          document.createTextNode(
-            `Última edição: ${new Date(note.editedAt).getDate()}/${findMonth(
-              new Date(note.editedAt).getMonth()
-            )}/${new Date(note.editedAt).getUTCFullYear()} às ${setTimeNumber(
-              new Date(note.editedAt).getHours()
-            )}:${setTimeNumber(new Date(note.editedAt).getMinutes())}`
-          )
+          document.createTextNode(getDateString(createdDate))
+        )
+      } else if (note.editedAt != undefined && noteousSettings.sort.action != 'id') {
+        dateElement.appendChild(
+          document.createTextNode(getDateString(note.editedAt))
         )
       }
 
@@ -1283,16 +1263,48 @@ function renderNote(context, noteId, orb, searchTerm) {
 
       //APPENDS
       noteDateContainer.appendChild(dateElement)
-      noteTextContainer.appendChild(noteDateContainer)
 
       noteContainer.appendChild(editingButtonsContainer)
       noteContainer.appendChild(actionButtonsContainer)
       noteContainer.appendChild(noteTextContainer)
+      noteContainer.appendChild(noteDateContainer)
       }
     }
   }
   }
   }
+}
+
+function getDateString(date) {
+  if (!date) return ''
+  const target = new Date(date)
+  const now = new Date()
+
+  const hours = setTimeNumber(target.getHours())
+  const minutes = setTimeNumber(target.getMinutes())
+  const timeStr = `${hours}:${minutes}`
+
+  const targetDateOnly = new Date(target.getFullYear(), target.getMonth(), target.getDate())
+  const nowDateOnly = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+
+  const diffTime = nowDateOnly.getTime() - targetDateOnly.getTime()
+  const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24))
+
+  if (diffDays === 0) {
+    return `Hoje, ${timeStr}`
+  } else if (diffDays === 1) {
+    return `Ontem, ${timeStr}`
+  }
+
+  const day = target.getDate()
+  const month = findMonth(target.getMonth())
+
+  if (target.getFullYear() === now.getFullYear()) {
+    return `${day}/${month}, ${timeStr}`
+  }
+
+  const year = target.getFullYear()
+  return `${day}/${month}/${year}, ${timeStr}`
 }
 
 function findMonth(number) {
@@ -1560,6 +1572,7 @@ function editNote(noteId) {
       const discardEditingButton = document.getElementById(noteId + '-discard-editing-button')
       const actionButtonsContainer = document.getElementById(noteId + '-action-buttons-container')
       const noteTextContainer = document.getElementById(noteId + '-text-container')
+      const noteDateContainer = document.getElementById(noteId + '-note-date-container')
       
       let isEditing = false
       let editedNoteText = note.text
@@ -1573,6 +1586,7 @@ function editNote(noteId) {
           setEditMode('edit-mode-on')
           actionButtonsContainer.classList.add('hidden-element')
           editingButtonsContainer.classList.remove('hidden-element')
+          if (noteDateContainer) noteDateContainer.classList.add('hidden-element')
         }
       }
 
@@ -1581,6 +1595,7 @@ function editNote(noteId) {
           isEditing = false
           actionButtonsContainer.classList.remove('hidden-element')
           editingButtonsContainer.classList.add('hidden-element')
+          if (noteDateContainer) noteDateContainer.classList.remove('hidden-element')
           setEditMode('edit-mode-off')
         }
       }
@@ -1604,6 +1619,7 @@ function editNote(noteId) {
         noteTextContainer.value = `\n\n${note.text}`
         actionButtonsContainer.classList.remove('hidden-element')
         editingButtonsContainer.classList.add('hidden-element')
+        if (noteDateContainer) noteDateContainer.classList.remove('hidden-element')
         setEditMode('edit-mode-off')
       }
     }
