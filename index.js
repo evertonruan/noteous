@@ -1378,6 +1378,9 @@ function showSelectedPriorityList(animate = false) {
       pill.type = 'button'
       pill.dataset.priorityPill = priority
       pill.className = `priority-list-pill priority-${priority}`
+      const countLabel = document.createElement('span')
+      countLabel.className = 'priority-list-count'
+      pill.append(countLabel)
       pill.addEventListener('click', () => {
         if (window.editMode || highlightedNote) return
         noteousSettings.priority = priority
@@ -1389,8 +1392,8 @@ function showSelectedPriorityList(animate = false) {
     }
     const labels = { solid: 'Sólida', double: 'Dupla', dotted: 'Pontilhada' }
     const count = readNotesLists[priority].querySelectorAll('.note-container').length
-    pill.textContent = `${labels[priority]} · ${count}`
-    pill.setAttribute('aria-label', `Selecionar lista de prioridade ${labels[priority].toLowerCase()}`)
+    pill.querySelector('.priority-list-count').textContent = count
+    pill.setAttribute('aria-label', `Selecionar lista de prioridade ${labels[priority].toLowerCase()}, ${count} ${count === 1 ? 'nota' : 'notas'}`)
     pill.hidden = priority === noteousSettings.priority || count === 0
   }
   priorityPillsContainer.hidden = !priorityPillsContainer.querySelector('.priority-list-pill:not([hidden])')

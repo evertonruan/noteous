@@ -1594,6 +1594,12 @@ a {
 }
 
 .priority-list-pill[hidden] { display: none; }
+.priority-list-count {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.75rem;
+  line-height: 1;
+  opacity: 0.65;
+}
 .priority-list-pill.priority-double { border-style: double; border-width: 6px; }
 .priority-list-pill.priority-dotted { border-style: dotted; }
 
