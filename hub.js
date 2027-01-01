@@ -65,6 +65,33 @@ function navLink() {
   window.location.replace('./index.html')
 }
 document.querySelector('#about-button-gallery')?.addEventListener('click', () => location.href='gallery.html')
+document.querySelector('#about-button-share')?.addEventListener('click', async () => {
+  const url = 'https://noteous.app/'
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'noteous', url })
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        console.error('Erro ao compartilhar o link do noteous:', error)
+        alert('Não foi possível compartilhar o link do noteous.')
+      }
+    }
+    return
+  }
+
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(url)
+      alert('Link copiado. Você pode colar em um aplicativo de mensagens')
+      return
+    } catch (error) {
+      console.error('Erro ao copiar o link do noteous:', error)
+    }
+  }
+
+  prompt('Copie o link do noteous:', url)
+})
 
 ///////
 
