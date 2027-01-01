@@ -335,7 +335,7 @@ function welcomeToNoteous(context, subcontext) {
       greetingTitle3.append(document.createTextNode('2ª Geração'))
       greetingDescriptionTitle.append(
         document.createTextNode(
-          '✨ Você recebeu a atualização de Novembro de 2026 do noteous'
+          '✨ Você recebeu a atualização de Dezembro de 2026 do noteous'
         )
       )
 
