@@ -1584,6 +1584,10 @@ a {
   overflow: visible;
 }
 
+#selected-list-container.vertical-orientation .read-notes-priority-container:has(> .note-container:only-child) {
+  min-width: 0;
+}
+
 .priority-list-pill {
   padding: 0.45rem 1rem;
   color: var(--base-text);
