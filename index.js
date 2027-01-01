@@ -2405,6 +2405,10 @@ async function updateSavedNoteInList(note, element) {
   if (!isDynamicSort()) showSelectedPriorityList()
 }
 
+// Opened notes never shrink below the size of a vertical priority list note
+const highlightedNoteMinWidth = 275
+const highlightedNoteMinHeight = 300
+
 function openOrEditNote(noteId) {
   if (highlightedNote) {
     if (highlightedNote.note.id !== noteId || highlightedNote.editing) return
@@ -2473,8 +2477,8 @@ function openOrEditNote(noteId) {
   note.lastActivityAt = Date.now()
   storage.updateNote(note).catch(error => console.error('Falha ao registrar abertura da nota', error))
 
-  const height = Math.min(Math.max(rect.height, text.scrollHeight), window.innerHeight - 32)
-  const width = Math.min(rect.width * 1.1, window.innerWidth - 16)
+  const height = Math.min(Math.max(rect.height, text.scrollHeight, highlightedNoteMinHeight), window.innerHeight - 32)
+  const width = Math.min(Math.max(rect.width * 1.1, highlightedNoteMinWidth), window.innerWidth - 16)
   const left = (window.innerWidth - width) / 2
   const top = Math.max(8, (window.innerHeight - height) / 2)
   void element.offsetWidth
