@@ -782,13 +782,13 @@ function welcomeToNoteous(context, subcontext) {
       greetingTitle3.append(document.createTextNode('2ª Geração'))
       greetingDescriptionTitle.append(
         document.createTextNode(
-          'Você recebeu a primeira atualização da série 2.5'
+          'Você recebeu a segunda atualização da série 2.5'
         )
       )
         
-      greetingDescription1.innerHTML = `✨ Novidade: agora as notas tem Renderização Dinâmica, com suporte ao Cálculo Inteligente. Essa melhoria prepara o noteous preview para o futuro`
+      greetingDescription1.innerHTML = `✨ Novidade: gostou do noteous e gostaria que um amigo também pudesse testar? Agora você pode compartilhar um link por mensagem \n Acesse •••• a Central de Recursos`
 
-      greetingDescription1Image.setAttribute('src', './assets/images/greeting-blueprint.webp')
+      greetingDescription1Image.setAttribute('src', './assets/images/greeting-share-app.webp')
 
       greetingDescriptionContainer1.append(
         greetingDescription1Image,

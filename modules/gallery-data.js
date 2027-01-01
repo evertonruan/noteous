@@ -11,10 +11,20 @@ export const galleryData = [
     ]
   },
   {
+    id: 'v2.5.2',
+    banner: '/assets/images/gallery-v252.webp',
+    title: 'noteous preview 2.5.2',
+    latest: true,
+    description: 'Novo recurso para compartilhar o noteous',
+    github: 'https://github.com/evertonruan/noteous/releases/tag/v2.5.2-preview',
+    images: [
+      { src: '/assets/images/greeting-share-app.webp', alt: 'Compartilhar noteous', caption: 'Gostou do noteous e quer que um amigo também possa testar? Agora a Central de Recursos tem a seção Compartilhar noteous, onde você pode enviar o link do aplicativo por mensagem', type: 'Novo' }
+    ]
+  },
+  {
     id: 'v2.4.2',
     banner: '/assets/images/gallery-v242.webp',
     title: 'noteous preview 2.4.2',
-    latest: true,
     description: 'Orblend Engine modular, e uma série de melhorias',
     github: 'https://github.com/evertonruan/noteous/releases/tag/v2.4.2-preview',
     images: [
