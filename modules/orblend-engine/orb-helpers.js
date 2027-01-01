@@ -8,6 +8,10 @@ function createOrbButton(orbKey, noteousSettings) {
   orbButton.id = `${orbKey}-orb-button`
   orbButton.textContent = getOrbIcon(orbKey)
   orbButton.addEventListener('click', async () => {
+    if (window.selectedOrb === orbKey) {
+      return
+    }
+
     if (navigator.vibrate) navigator.vibrate(20)
     const orb = orbKey
     window.selectedOrb = orb
